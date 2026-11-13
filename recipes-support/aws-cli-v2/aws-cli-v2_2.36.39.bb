@@ -32,7 +32,7 @@ SRC_URI = "\
     file://run-ptest \
 "
 
-SRCREV = "8c8ddd99f9c1ca7b6c95a0f2772a729716e39132"
+SRCREV = "a50779ac4c77ee10e8639f0c4735a460d1f4eab0"
 
 # version 2.x
 UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>2\.\d+(\.\d+)+)"
@@ -87,6 +87,7 @@ do_patch() {
     }' ${S}/awscli/logger.py
 }
 
+# nooelint: oelint.task.nocopy
 do_install_ptest() {
         install -d ${D}${PTEST_PATH}/tests
         # just install some tests with low memory (less than 4GB) consumption

@@ -19,7 +19,7 @@ SRC_URI = "\
     git://github.com/awslabs/aws-c-s3.git;protocol=https;branch=${BRANCH} \
     file://run-ptest \
     "
-SRCREV = "f1a52b5e960c06bd9392cb5e982c6fe04f1ce253"
+SRCREV = "07262f7ec17186712d56bccdb7c6eed744e31fb7"
 
 inherit cmake ptest pkgconfig
 
@@ -39,7 +39,7 @@ FILES:${PN}-dev += "${libdir}/*/cmake"
 
 EXTRA_OECMAKE += "\
     -DCMAKE_MODULE_PATH=${STAGING_LIBDIR}/cmake \
-    -DCMAKE_PREFIX_PATH="${STAGING_LIBDIR}/cmake;${STAGING_LIBDIR}" \
+    -DCMAKE_PREFIX_PATH="${STAGING_DIR_HOST}${prefix};${STAGING_LIBDIR}/cmake;${STAGING_LIBDIR}" \
 "
 
 do_install_ptest () {
